@@ -1,0 +1,11 @@
+App(
+    appid="window_schedule",
+    name="Window 1 Schedule",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="window_schedule_app",
+    requires=["gui", "storage"],
+    stack_size=4 * 1024,
+    fap_category="Sub-GHz",
+    fap_version="1.0",
+    fap_description="Opens Window 1 halfway at 08:00 and closes it at 23:00",
+)

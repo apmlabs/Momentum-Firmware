@@ -129,27 +129,6 @@ static void dooya_load(DooyaApp* app) {
 }
 
 // ============== TX ==============
-static uint16_t dooya_encode_frame(LevelDuration* buf, uint16_t pos, uint64_t data) {
-    for(uint8_t i = 0; i < DOOYA_PRE; i++) {
-        buf[pos++] = level_duration_make(true, DOOYA_SHORT);
-        buf[pos++] = level_duration_make(false, DOOYA_LONG);
-    }
-    buf[pos++] = level_duration_make(true, DOOYA_SYNC_H);
-    buf[pos++] = level_duration_make(false, DOOYA_SYNC_L);
-    for(int8_t bit = DOOYA_BITS - 1; bit >= 0; bit--) {
-        if((data >> bit) & 1) {
-            buf[pos++] = level_duration_make(true, DOOYA_LONG);
-            buf[pos++] = level_duration_make(false, DOOYA_SHORT);
-        } else {
-            buf[pos++] = level_duration_make(true, DOOYA_SHORT);
-            buf[pos++] = level_duration_make(false, DOOYA_LONG);
-        }
-    }
-    buf[pos++] = level_duration_make(true, DOOYA_SHORT);
-    buf[pos++] = level_duration_make(false, DOOYA_GAP);
-    return pos;
-}
-
 static LevelDuration dooya_tx_yield(void* ctx) {
     DooyaApp* app = ctx;
     if(app->upload_idx >= app->upload_size) return level_duration_reset();

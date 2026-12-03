@@ -14,14 +14,8 @@
 #include <lib/toolbox/level_duration.h>
 #include "helpers/radio_device_loader.h"
 
-#define DOOYA_SHORT      290
-#define DOOYA_LONG       600
-#define DOOYA_SYNC_H     5000
-#define DOOYA_SYNC_L     650
-#define DOOYA_GAP        5000
-#define DOOYA_PRE        8
-#define DOOYA_BITS       64
-#define DOOYA_REPEATS    3
+#include "dooya_frame.h"
+
 #define DOOYA_UPLOAD_MAX 900
 
 #define DOOYA_DIR        "/ext/apps_data/dooya_remote"
